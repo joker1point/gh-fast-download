@@ -41,3 +41,23 @@ jobs:
 
       - name: 单元测试（离线，不触网）
         run: python tests/test_offline.py -v
+
+  # 文档与对外材料闸门（2026-10-16 起，push 必跑）：
+  #   · README 素材规范（当前 1 张 → 规范要求 2 张，先发报告不挡路；补齐后删 continue-on-error）
+  #   · 对外材料红线（代理软件品牌词 + 高置信凭据；公开仓一次都不能出现）
+  docs-lint:
+    name: 文档 · README 素材 + 对外材料红线
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: README 素材规范（先报告，待补足 2 张）
+        continue-on-error: true
+        run: python tools/check_readme_shots.py .
+
+      - name: 对外材料红线（品牌词 / 凭据）
+        run: python tools/check_public_materials.py
