@@ -12,6 +12,8 @@
 
 ```bash
 # 不需要 clone，直接下附件就能用
+
+**当前版本 v1.2.0**（2026-10-06，release 页可下）——版本历史见文末《版本历史》。
 curl -LO https://github.com/joker1point/gh-fast-download/releases/latest/download/fastdl.py
 python fastdl.py <URL>
 ```
@@ -133,7 +135,7 @@ python test_offline.py
 
 > **自举小技巧**：本工具也能下载自己。后续版本可以这样更新：
 > ```bash
-> python fastdl.py --gh-release joker1point/gh-fast-download --tag v1.0.1 --asset fastdl.py
+> python fastdl.py --gh-release joker1point/gh-fast-download --tag v1.2.0 --asset fastdl.py
 > ```
 
 ---
@@ -367,6 +369,15 @@ python demo/compare_download.py --no-tls-verify --limit-mb 4
 
 现场演示的完整台词与兜底方案见 [`demo/RUNBOOK.md`](demo/RUNBOOK.md)。
 
-## 九、许可
+## 九、版本历史
+
+| 版本 | 日期 | 要点 |
+|---|---|---|
+| **v1.2.0**（当前） | 2026-10-06 | **试水下载 `--limit-mb N`**（只下前 N MiB，产物截断、跳过校验）+ 实机对比演示（`demo/compare_download.py`，先预检再演示，实测 3.65×） |
+| v1.1.0 | 2026-10-06 | **不再需要 gh CLI 或 token**（匿名走 API），首次使用更顺 |
+| v1.0.1 | 2026-10-06 | 安全修复：`gh_api()` 不再无条件关闭 TLS 校验 |
+| v1.0.0 | 2026-10-06 | 首个版本：并行分片下载器，突破单连接限速 |
+
+## 十、许可
 
 MIT ©[K眠月](https://github.com/joker1point)
