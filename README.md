@@ -122,7 +122,7 @@ macOS 上把 `sha256sum` 换成 `shasum -a 256`。
 
 ### 想自己复验行为？附件里带了测试
 
-每个 release 也附带 `test_offline.py`（28 个离线测试，**不触网**），
+每个 release 也附带 `test_offline.py`（53 个离线测试，**不触网**），
 可以在本地独立验证代码行为，而不必相信文档描述：
 
 ```bash
@@ -130,7 +130,7 @@ BASE=https://github.com/joker1point/gh-fast-download/releases/latest/download
 curl -LO $BASE/fastdl.py -LO $BASE/test_offline.py -LO $BASE/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 python test_offline.py
-# Ran 28 tests ... OK
+# Ran 53 tests ... OK
 ```
 
 > **自举小技巧**：本工具也能下载自己。后续版本可以这样更新：
@@ -154,7 +154,7 @@ python test_offline.py
 | `-t, --threads N` | 并发线程数 | `16` |
 | `-c, --chunk-mb N` | 分片大小（MiB） | `8` |
 | `--sha256 HEX` | 期望的 sha256，用于校验 | 无 |
-| `--tokenTOKEN` | 私有仓库 token，也可用 `GITHUB_TOKEN` | — |
+| `--token TOKEN` | 私有仓库 token，也可用 `GITHUB_TOKEN` | — |
 | `--no-tls-verify` | 关闭证书校验（Windows schannel 修复） | 关 |
 | `--use-proxy` | 走系统代理 | 直连 |
 | `-k, --keep-parts` | 完成后保留分片 | 删 |
@@ -334,7 +334,7 @@ export GITHUB_TOKEN=xxx            # PowerShell: $env:GITHUB_TOKEN="xxx"
 ## 八、开发与测试
 
 ```bash
-python tests/test_offline.py -v      # 49 个离线测试，不触网
+python tests/test_offline.py -v      # 53 个离线测试，不触网
 ```
 
 覆盖：分片数计算（向上取整 / 末片短块）、断点续传后字节级一致性、
